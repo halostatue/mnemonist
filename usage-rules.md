@@ -1,8 +1,8 @@
 # Mnemonist Usage Rules
 
-Mnemonist is a complete modern implementation of BIP-39 for Elixir. It supports
-all BIP-39 language wordlists and provides functions for generating mnemonics,
-converting between mnemonics and entropy, and deriving seeds.
+Mnemonist is a complete modern implementation of BIP-39 for Elixir. It
+supports all BIP-39 language word lists and provides functions for generating
+mnemonics, converting between mnemonics and entropy, and deriving seeds.
 
 ## Core Principles
 
@@ -11,8 +11,8 @@ converting between mnemonics and entropy, and deriving seeds.
 2. **Choose the right variant** - `*!` raises, non-bang returns
    `{:ok, value} | {:error, reason}`
 3. **Validate mnemonics** - Use `valid_mnemonic?/2` before processing
-4. **Specify language when needed** - Default is `:english`, but 9 languages are
-   supported
+4. **Specify language when needed** - Default is `:english`, but 9 languages
+   are supported
 
 ## Decision Guide: When to Use What
 
@@ -181,7 +181,7 @@ end
 language = Mnemonist.detect_mnemonic_language!(mnemonic)
 ```
 
-### Working with Wordlists
+### Working with Word Lists
 
 ```elixir
 # Fetch word by index
@@ -264,7 +264,7 @@ Languages can be specified as atoms or strings. The default is `:english`.
 - `detect_mnemonic_language/1` - Detect language from mnemonic
 - `detect_mnemonic_language!/1` - Detect language, raises on error
 
-### Wordlist Access
+### Word List Access
 
 - `fetch_mnemonic_word/2` - Get word by index
 - `fetch_mnemonic_word!/2` - Get word by index, raises on error
@@ -273,15 +273,15 @@ Languages can be specified as atoms or strings. The default is `:english`.
 
 ## Common Gotchas
 
-1. **Entropy Bits and Word Count** - Entropy must be 128, 160, 192, 224, or 256
-   bits, corresponding to 12, 15, 18, 21, or 24 words respectively. Other bit
-   sizes or word counts will return an error.
+1. **Entropy Bits and Word Count** - Entropy must be 128, 160, 192, 224, or
+   256 bits, corresponding to 12, 15, 18, 21, or 24 words respectively. Other
+   bit sizes or word counts will return an error.
 
-2. **Checksum Validation** - `mnemonic_to_entropy/2` validates the checksum. An
-   invalid checksum returns an error.
+2. **Checksum Validation** - `mnemonic_to_entropy/2` validates the checksum.
+   An invalid checksum returns an error.
 
-3. **Language Ambiguity** - Some mnemonic words exist in multiple languages. Use
-   `detect_mnemonic_language/1` to check for ambiguity.
+3. **Language Ambiguity** - Some mnemonic words exist in multiple languages.
+   Use `detect_mnemonic_language/1` to check for ambiguity.
 
 4. **Normalization** - Mnemonics and passphrases are normalized using NFKD
    Unicode normalization and converted to lowercase. "caf\u00E9" (U+00E9) and
@@ -297,7 +297,7 @@ Languages can be specified as atoms or strings. The default is `:english`.
 Mnemonist is fully compliant with BIP-39:
 
 - Uses PBKDF2-HMAC-SHA512 with 2048 iterations for seed derivation
-- Supports all 12 official BIP-39 wordlists
+- Supports all 12 official BIP-39 word lists
 - Validates checksums according to BIP-39 specification
 - Normalizes input using NFKD Unicode normalization
 - Tested against Trezor test vectors
@@ -306,29 +306,29 @@ Mnemonist is fully compliant with BIP-39:
 
 - **[Hex Package](https://hex.pm/packages/mnemonist)** - Package on Hex.pm
 - **[HexDocs](https://hexdocs.pm/mnemonist)** - Complete API documentation
-- **[GitHub Repository](https://github.com/halostatue/mnemonist)** - Source code
-  and issues
+- **[GitHub Repository](https://github.com/halostatue/mnemonist)** - Source
+  code and issues
 - **[BIP-39 Specification](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki)** -
   Official specification
-- **[BIP-39 Wordlists](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md)** -
-  Official wordlists
+- **[BIP-39 Word lists](https://github.com/bitcoin/bips/blob/master/bip-0039/bip-0039-wordlists.md)** -
+  Official word lists
 
 ## Security Considerations
 
 1. **Entropy Source** - Always use cryptographically secure random number
    generators (`:crypto.strong_rand_bytes/1`)
 
-2. **Mnemonic Storage** - Store mnemonics securely. They provide full access to
-   derived keys.
+2. **Mnemonic Storage** - Store mnemonics securely. They provide full access
+   to derived keys.
 
-3. **Passphrase Protection** - Use a strong passphrase for additional security.
-   The passphrase acts as a "25th word".
+3. **Passphrase Protection** - Use a strong passphrase for additional
+   security. The passphrase acts as a "25th word".
 
-4. **Seed Handling** - Seeds should be treated as highly sensitive. Never log or
-   transmit seeds in plaintext.
+4. **Seed Handling** - Seeds should be treated as highly sensitive. Never log
+   or transmit seeds in plaintext.
 
-5. **Language Selection** - Ensure the correct language is used when recovering
-   mnemonics. Use `detect_mnemonic_language/1` if uncertain.
+5. **Language Selection** - Ensure the correct language is used when
+   recovering mnemonics. Use `detect_mnemonic_language/1` if uncertain.
 
 6. **Validation** - Always validate mnemonics with `valid_mnemonic?/2` before
    use, especially when accepting user input.
