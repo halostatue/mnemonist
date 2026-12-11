@@ -14,13 +14,13 @@
 > Someone able to perform feats of memory, especially by using mnemonic
 > techniques.
 
-Mnemonist is a complete modern implementation of [BIP-39][bip39] for Elixir. It
-supports all BIP-39 supported language wordlists and is validated against the
-[Trezor test vectors][trezor-test-vectors].
+Mnemonist is a complete modern implementation of [BIP-39][bip39] for Elixir.
+It supports all BIP-39 supported language word lists and is validated against
+the [Trezor test vectors][trezor-test-vectors].
 
 Mnemonist is largely based on [LanfordCai/mnemonic][lc-mnemonic]'s
-implementation, including the use of `m::crypto` for PBKDF2 implementation, but
-has been influenced by the following projects:
+implementation, including the use of `m::crypto` for PBKDF2 implementation,
+but has been influenced by the following projects:
 
 - [aerosol/mnemo](https://github.com/aerosol/mnemo)
 - [ayrat555/mnemoniac](https://github.com/ayrat555/mnemoniac)
@@ -30,8 +30,8 @@ has been influenced by the following projects:
 
 ## Installation
 
-Mnemonist can be installed by adding `mnemonist` to your list of dependencies in
-`mix.exs`:
+Mnemonist can be installed by adding `mnemonist` to your list of dependencies
+in `mix.exs`:
 
 ```elixir
 def deps do

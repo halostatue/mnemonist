@@ -11,22 +11,26 @@ defmodule MnemonistTest do
   @entropy_good <<0::128>>
   @entropy_bad <<0::127>>
 
-  @seed_english_default <<94, 176, 11, 189, 220, 240, 105, 8, 72, 137, 168, 171, 145, 85, 86, 129, 101, 245, 196, 83,
-                          204, 184, 94, 112, 129, 26, 174, 214, 246, 218, 95, 193, 154, 90, 196, 11, 56, 156, 211, 112,
-                          208, 134, 32, 109, 236, 138, 166, 196, 61, 174, 166, 105, 15, 32, 173, 61, 141, 72, 178, 210,
-                          206, 158, 56, 228>>
-  @seed_english_trezor <<197, 82, 87, 195, 96, 192, 124, 114, 2, 154, 235, 193, 181, 60, 5, 237, 3, 98, 173, 163, 142,
-                         173, 62, 62, 158, 250, 55, 8, 229, 52, 149, 83, 31, 9, 166, 152, 117, 153, 209, 130, 100, 193,
-                         225, 201, 47, 44, 241, 65, 99, 12, 122, 60, 74, 183, 200, 27, 47, 0, 22, 152, 231, 70, 59, 4>>
+  @seed_english_default <<94, 176, 11, 189, 220, 240, 105, 8, 72, 137, 168, 171, 145, 85, 86, 129,
+                          101, 245, 196, 83, 204, 184, 94, 112, 129, 26, 174, 214, 246, 218, 95,
+                          193, 154, 90, 196, 11, 56, 156, 211, 112, 208, 134, 32, 109, 236, 138,
+                          166, 196, 61, 174, 166, 105, 15, 32, 173, 61, 141, 72, 178, 210, 206,
+                          158, 56, 228>>
+  @seed_english_trezor <<197, 82, 87, 195, 96, 192, 124, 114, 2, 154, 235, 193, 181, 60, 5, 237,
+                         3, 98, 173, 163, 142, 173, 62, 62, 158, 250, 55, 8, 229, 52, 149, 83, 31,
+                         9, 166, 152, 117, 153, 209, 130, 100, 193, 225, 201, 47, 44, 241, 65, 99,
+                         12, 122, 60, 74, 183, 200, 27, 47, 0, 22, 152, 231, 70, 59, 4>>
 
-  @seed_spanish_default <<253, 254, 155, 124, 122, 94, 80, 121, 187, 54, 214, 56, 24, 56, 134, 122, 52, 53, 141, 176,
-                          160, 48, 125, 6, 10, 219, 175, 94, 218, 219, 8, 176, 168, 124, 6, 237, 225, 169, 106, 253,
-                          133, 102, 239, 73, 151, 146, 255, 203, 211, 127, 67, 246, 245, 84, 250, 52, 65, 56, 102, 14,
-                          172, 222, 252, 248>>
-  @seed_spanish_trezor <<41, 162, 238, 22, 222, 71, 208, 112, 37, 222, 55, 231, 217, 197, 150, 134, 148, 57, 249, 188,
-                         210, 106, 112, 45, 43, 174, 100, 219, 43, 240, 246, 131, 131, 132, 28, 84, 68, 181, 179, 189,
-                         57, 221, 114, 13, 46, 190, 89, 150, 158, 17, 14, 89, 85, 200, 230, 211, 44, 108, 50, 148, 253,
-                         135, 67, 155>>
+  @seed_spanish_default <<253, 254, 155, 124, 122, 94, 80, 121, 187, 54, 214, 56, 24, 56, 134,
+                          122, 52, 53, 141, 176, 160, 48, 125, 6, 10, 219, 175, 94, 218, 219, 8,
+                          176, 168, 124, 6, 237, 225, 169, 106, 253, 133, 102, 239, 73, 151, 146,
+                          255, 203, 211, 127, 67, 246, 245, 84, 250, 52, 65, 56, 102, 14, 172,
+                          222, 252, 248>>
+  @seed_spanish_trezor <<41, 162, 238, 22, 222, 71, 208, 112, 37, 222, 55, 231, 217, 197, 150,
+                         134, 148, 57, 249, 188, 210, 106, 112, 45, 43, 174, 100, 219, 43, 240,
+                         246, 131, 131, 132, 28, 84, 68, 181, 179, 189, 57, 221, 114, 13, 46, 190,
+                         89, 150, 158, 17, 14, 89, 85, 200, 230, 211, 44, 108, 50, 148, 253, 135,
+                         67, 155>>
 
   @trezor_vectors :mnemonist
                   |> :code.priv_dir()
@@ -213,13 +217,13 @@ defmodule MnemonistTest do
 
     test "generate_mnemonic!(:klingon) returns an error" do
       assert_raise MnemonistError, ~r/Invalid mnemonic language :klingon, must be one of/, fn ->
-        generate_mnemonic!(:klingon)
+        generate_mnemonic!(value(:klingon))
       end
     end
 
     test "generate_mnemonic(24, :klingon) returns an error" do
       assert_raise MnemonistError, ~r/Invalid mnemonic language :klingon, must be one of/, fn ->
-        generate_mnemonic!(24, :klingon)
+        generate_mnemonic!(24, value(:klingon))
       end
     end
 
@@ -237,7 +241,7 @@ defmodule MnemonistTest do
 
     test "generate_mnemonic(37, :klingon) returns an error" do
       assert_raise MnemonistError, ~r/Invalid mnemonic strength 37 and language :klingon./, fn ->
-        generate_mnemonic!(37, :klingon)
+        generate_mnemonic!(37, value(:klingon))
       end
     end
   end
@@ -259,7 +263,8 @@ defmodule MnemonistTest do
     end
 
     test "mnemonic_from_entropy(<<0::127>>) returns an error" do
-      assert {:error, "Invalid entropy value with 127 bits."} == mnemonic_from_entropy(@entropy_bad)
+      assert {:error, "Invalid entropy value with 127 bits."} ==
+               mnemonic_from_entropy(@entropy_bad)
     end
 
     test "mnemonic_from_entropy(<<0::127>>, :klingon) returns an error" do
@@ -279,7 +284,7 @@ defmodule MnemonistTest do
 
     test "mnemonic_from_entropy!(<<0::128>>, :klingon) returns an error" do
       assert_raise MnemonistError, ~r/Invalid mnemonic language :klingon, must be one of/, fn ->
-        mnemonic_from_entropy!(@entropy_good, :klingon)
+        mnemonic_from_entropy!(@entropy_good, value(:klingon))
       end
     end
 
@@ -293,7 +298,7 @@ defmodule MnemonistTest do
       assert_raise MnemonistError,
                    "Invalid entropy value with 127 bits and language :klingon.",
                    fn ->
-                     mnemonic_from_entropy!(@entropy_bad, :klingon)
+                     mnemonic_from_entropy!(@entropy_bad, value(:klingon))
                    end
     end
   end
@@ -346,7 +351,8 @@ defmodule MnemonistTest do
     end
 
     test ~s{mnemonic_to_seed!(abaco_abierto, "TREZOR", "spanish") produces a valid seed} do
-      assert @seed_spanish_trezor == mnemonic_to_seed!(@mnemonic_abaco_abierto, "TREZOR", "spanish")
+      assert @seed_spanish_trezor ==
+               mnemonic_to_seed!(@mnemonic_abaco_abierto, "TREZOR", "spanish")
     end
 
     test ~s{mnemonic_to_seed!(abaco_abierto, :spanish) produces a valid seed} do
@@ -354,9 +360,11 @@ defmodule MnemonistTest do
     end
 
     test ~s{mnemonic_to_seed!(abaco_abierto, "spanish") returns an error} do
-      assert_raise MnemonistError, "Invalid mnemonic word (\"ábaco\") for language :english.", fn ->
-        mnemonic_to_seed!(@mnemonic_abaco_abierto, "spanish")
-      end
+      assert_raise MnemonistError,
+                   "Invalid mnemonic word (\"ábaco\") for language :english.",
+                   fn ->
+                     mnemonic_to_seed!(@mnemonic_abaco_abierto, "spanish")
+                   end
     end
 
     test ~s{mnemonic_to_seed!(:invalid) returns an error} do
@@ -367,13 +375,13 @@ defmodule MnemonistTest do
 
     test ~s{mnemonic_to_seed!(abandon_about, :invalid) returns an error} do
       assert_raise MnemonistError, "Passphrase must be a binary string.", fn ->
-        mnemonic_to_seed!(@mnemonic_abandon_about, :invalid)
+        mnemonic_to_seed!(@mnemonic_abandon_about, value(:invalid))
       end
     end
 
     test ~s{mnemonic_to_seed!(abandon_about, "valid", :klingon) returns an error} do
       assert_raise MnemonistError, ~r/Invalid mnemonic language :klingon, must be one of:/, fn ->
-        mnemonic_to_seed!(@mnemonic_abandon_about, "valid", :klingon)
+        mnemonic_to_seed!(@mnemonic_abandon_about, "valid", value(:klingon))
       end
     end
   end
@@ -408,9 +416,11 @@ defmodule MnemonistTest do
     end
 
     test "mnemonic_to_entropy!(abaco_abierto) returns an error" do
-      assert_raise MnemonistError, "Invalid mnemonic word (\"ábaco\") for language :english.", fn ->
-        mnemonic_to_entropy!(@mnemonic_abaco_abierto)
-      end
+      assert_raise MnemonistError,
+                   "Invalid mnemonic word (\"ábaco\") for language :english.",
+                   fn ->
+                     mnemonic_to_entropy!(@mnemonic_abaco_abierto)
+                   end
     end
 
     test ~s{mnemonic_to_entropy!(abaco_abierto, "spanish") returns <<0::128>>} do
@@ -419,13 +429,13 @@ defmodule MnemonistTest do
 
     test ~s{mnemonic_to_entropy!(:invalid) returns an error} do
       assert_raise MnemonistError, "Mnemonic must be a binary string.", fn ->
-        mnemonic_to_entropy!(:invalid)
+        mnemonic_to_entropy!(value(:invalid))
       end
     end
 
     test ~s{mnemonic_to_entropy!(abandon_about, :klingon) returns an error} do
-      assert_raise MnemonistError, ~r/Invalid mnemonic language :klingon, must be one of/, fn ->
-        mnemonic_to_entropy!(@mnemonic_abandon_about, :klingon)
+      assert_raise MnemonistError, ~r/Invalid mnemonic language "klingon", must be one of/, fn ->
+        mnemonic_to_entropy!(@mnemonic_abandon_about, "klingon")
       end
     end
   end
@@ -445,9 +455,13 @@ defmodule MnemonistTest do
     end
 
     test "is false (other cases)" do
-      refute valid_mnemonic?("turtle front uncle idea crush write shrug there lottery flower risky shell")
+      refute valid_mnemonic?(
+               "turtle front uncle idea crush write shrug there lottery flower risky shell"
+             )
 
-      refute valid_mnemonic?("sleep kitten sleep kitten sleep kitten sleep kitten sleep kitten sleep kitten")
+      refute valid_mnemonic?(
+               "sleep kitten sleep kitten sleep kitten sleep kitten sleep kitten sleep kitten"
+             )
     end
   end
 
@@ -522,9 +536,11 @@ defmodule MnemonistTest do
     end
 
     test ~s{fetch_mnemonic_index!("ábaco") raises an error} do
-      assert_raise MnemonistError, ~s{Invalid mnemonic word ("ábaco") for language :english.}, fn ->
-        fetch_mnemonic_index!("ábaco")
-      end
+      assert_raise MnemonistError,
+                   ~s{Invalid mnemonic word ("ábaco") for language :english.},
+                   fn ->
+                     fetch_mnemonic_index!("ábaco")
+                   end
     end
 
     test ~s{fetch_mnemonic_index!("abandon", :klingon) returns an error} do
@@ -560,7 +576,8 @@ defmodule MnemonistTest do
     end
 
     test "invalid mnemonic" do
-      assert {:error, "Invalid mnemonic word count 2."} == detect_mnemonic_language("sleep kitten")
+      assert {:error, "Invalid mnemonic word count 2."} ==
+               detect_mnemonic_language("sleep kitten")
     end
   end
 
@@ -661,4 +678,6 @@ defmodule MnemonistTest do
     {acc, idx} = {div(acc, 58), Integer.mod(acc, 58)}
     encode_as_b58(acc, [@base58_alphabet[idx] | charlist])
   end
+
+  defp value(value), do: value
 end

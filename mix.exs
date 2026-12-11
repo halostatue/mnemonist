@@ -1,18 +1,17 @@
 defmodule Mnemonist.MixProject do
   use Mix.Project
 
-  @app :mnemonist
   @project_url "https://github.com/halostatue/mnemonist"
-  @version "1.0.1"
+  @version "1.0.2"
 
   def project do
     [
-      app: @app,
+      app: :mnemonist,
       description: "BIP-39 mnemonic tools for Elixir",
       version: @version,
       source_url: @project_url,
       name: "Mnemonist",
-      elixir: "~> 1.14",
+      elixir: "~> 1.17",
       build_embedded: Mix.env() == :prod,
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -21,9 +20,12 @@ defmodule Mnemonist.MixProject do
       test_coverage: test_coverage(),
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
-        plt_add_apps: [:credo, :mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_add_apps: [:mix],
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
@@ -36,8 +38,10 @@ defmodule Mnemonist.MixProject do
     [
       preferred_envs: [
         coveralls: :test,
+        "coveralls.detail": :test,
         "coveralls.github": :test,
-        "coveralls.html": :test
+        "coveralls.html": :test,
+        "coveralls.json": :test
       ]
     ]
   end
@@ -64,16 +68,16 @@ defmodule Mnemonist.MixProject do
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: [:test]},
-      {:mix_audit, "~> 2.1", only: [:dev, :test]},
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
       {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
-      {:sobelow, "~> 0.14", only: [:dev, :test]}
+      {:sobelow, "~> 0.14", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
   defp docs do
     [
-      main: "Mnemonist",
+      main: "readme",
       extras: [
         "README.md",
         "CONTRIBUTING.md": [filename: "CONTRIBUTING", title: "Contributing"],
@@ -88,7 +92,7 @@ defmodule Mnemonist.MixProject do
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}"
+      canonical: "https://mnemonist.hexdocs.pm/"
     ]
   end
 
@@ -96,5 +100,9 @@ defmodule Mnemonist.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

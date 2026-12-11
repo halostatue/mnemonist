@@ -1,7 +1,7 @@
 defmodule Mnemonist do
   @moduledoc """
   Mnemonist is a complete modern implementation of [BIP-39][bip39] for Elixir. It supports
-  all BIP-39 supported language wordlists and is validated against the
+  all BIP-39 supported language word lists and is validated against the
   [Trezor test vectors][trezor-test-vectors].
 
   Mnemonist is largely based on [LanfordCai/mnemonic][lc-mnemonic]'s implementation,
@@ -120,9 +120,9 @@ defmodule Mnemonist do
   defguard is_valid_entropy_bits(integer) when integer in @valid_entropy_length
 
   @doc """
-  Determines if `entropy` is a bitstring with a valid number of BIP-39 entropy bits.
+  Determines if `entropy` is a bit string with a valid number of BIP-39 entropy bits.
 
-  Returns `true` if the given `entropy` is a bitstring with #{entropy_rest}, or
+  Returns `true` if the given `entropy` is a bit string with #{entropy_rest}, or
   #{entropy_last} bits. Otherwise, it returns `false`.
 
   Allowed in guard clauses.
@@ -265,14 +265,16 @@ defmodule Mnemonist do
           {:ok, String.t()} | {:error, String.t()}
   def generate_mnemonic(strength \\ @default_entropy_length, language \\ @default_language)
 
-  def generate_mnemonic(strength, language) when is_valid_entropy_bits(strength) and is_supported_language(language) do
+  def generate_mnemonic(strength, language)
+      when is_valid_entropy_bits(strength) and is_supported_language(language) do
     strength
     |> div(8)
     |> :crypto.strong_rand_bytes()
     |> mnemonic_from_entropy(language)
   end
 
-  def generate_mnemonic(count, language) when is_valid_mnemonic_length(count) and is_supported_language(language) do
+  def generate_mnemonic(count, language)
+      when is_valid_mnemonic_length(count) and is_supported_language(language) do
     generate_mnemonic(@word_numbers_to_entropy_bits[count], language)
   end
 
@@ -318,7 +320,7 @@ defmodule Mnemonist do
   Generate mnemonic sentences from the given `entropy` and `language`. Returns
   `{:ok, sentence}` or `{:error, reason}`.
 
-  The provided `entropy` is treated as the raw entropy bitstring and an appropriate
+  The provided `entropy` is treated as the raw entropy bit string and an appropriate
   checksum will be appended during processing.
 
   #{doc_allowed_entropy_length}
@@ -340,7 +342,8 @@ defmodule Mnemonist do
   @spec mnemonic_from_entropy(binary(), language()) :: {:ok, String.t()} | {:error, term()}
   def mnemonic_from_entropy(entropy, language \\ @default_language)
 
-  def mnemonic_from_entropy(entropy, language) when is_valid_entropy(entropy) and is_supported_language(language) do
+  def mnemonic_from_entropy(entropy, language)
+      when is_valid_entropy(entropy) and is_supported_language(language) do
     entropy
     |> append_checksum()
     |> do_generate_mnemonic(language)
@@ -440,7 +443,8 @@ defmodule Mnemonist do
     {:error, "Passphrase must be a binary string."}
   end
 
-  def mnemonic_to_seed(_mnemonic, _passphrase, language) when not is_supported_language(language) do
+  def mnemonic_to_seed(_mnemonic, _passphrase, language)
+      when not is_supported_language(language) do
     invalid_language(language)
   end
 
@@ -463,7 +467,8 @@ defmodule Mnemonist do
     183, 200, 27, 47, 0, 22, 152, 231, 70, 59, 4>>
   ```
   """
-  @spec mnemonic_to_seed!(mnemonic :: String.t(), passphrase :: String.t(), language()) :: binary()
+  @spec mnemonic_to_seed!(mnemonic :: String.t(), passphrase :: String.t(), language()) ::
+          binary()
   def mnemonic_to_seed!(mnemonic, passphrase \\ "", language \\ @default_language) do
     case mnemonic_to_seed(mnemonic, passphrase, language) do
       {:ok, seed} -> seed
@@ -476,7 +481,7 @@ defmodule Mnemonist do
   `{:error, reason}`.
 
   Checks that the provided number of words is valid, their existence in the language
-  wordlist, and finally the checksum value.
+  word list, and finally the checksum value.
 
   The mnemonic will be normalized to Unicode [Normalization Form KD][nfkd].
 
@@ -498,7 +503,8 @@ defmodule Mnemonist do
           {:ok, binary()} | {:error, term()}
   def mnemonic_to_entropy(mnemonic, language \\ @default_language)
 
-  def mnemonic_to_entropy(mnemonic, language) when is_binary(mnemonic) and is_supported_language(language) do
+  def mnemonic_to_entropy(mnemonic, language)
+      when is_binary(mnemonic) and is_supported_language(language) do
     mnemonic
     |> mnemonic_to_words()
     |> words_to_checksummed_entropy(language)
@@ -517,7 +523,7 @@ defmodule Mnemonist do
   Converts the given mnemonic to its binary entropy. Raises an exception on error.
 
   Checks that the provided number of words is valid, their existence in the language
-  wordlist, and finally the checksum value.
+  word list, and finally the checksum value.
 
   The mnemonic will be normalized to Unicode [Normalization Form KD][nfkd].
 
@@ -608,7 +614,7 @@ defmodule Mnemonist do
   when the language is resolved.
 
   There are 100 words that are used in both English and French, and 1,275 words that are
-  used in both Chinsese (Simplified) and Chinese (Traditional), so the mnemonic will be
+  used in both Chinese (Simplified) and Chinese (Traditional), so the mnemonic will be
   searched until there is no overlap. If the mnemonic phrase remains ambiguous, returns
   `{:error, :ambiguous, [language()]}`.
 
@@ -651,7 +657,7 @@ defmodule Mnemonist do
   language is resolved and raises an exception on error.
 
   There are 100 words that are used in both English and French, and 1,275 words that are
-  used in both Chinsese (Simplified) and Chinese (Traditional), so the mnemonic will be
+  used in both Chinese (Simplified) and Chinese (Traditional), so the mnemonic will be
   searched until there is no overlap. If the mnemonic phrase remains ambiguous, raises an
   exception.
 
@@ -702,7 +708,7 @@ defmodule Mnemonist do
       |> bit_size()
       |> div(32)
 
-    <<checksum::bitstring-size(bits), _rest::bitstring>> = :crypto.hash(:sha256, entropy)
+    <<checksum::bitstring-size(^bits), _rest::bitstring>> = :crypto.hash(:sha256, entropy)
     <<entropy::bitstring, checksum::bitstring>>
   end
 
@@ -721,9 +727,10 @@ defmodule Mnemonist do
 
   defp split_to_group(entropy), do: do_split_to_group(entropy, [])
 
-  defp do_split_to_group(<<>>, groups), do: groups
+  defp do_split_to_group(<<>>, groups), do: Enum.reverse(groups)
 
-  defp do_split_to_group(<<group::11, rest::bitstring>>, groups), do: do_split_to_group(rest, groups ++ [group])
+  defp do_split_to_group(<<group::11, rest::bitstring>>, groups),
+    do: do_split_to_group(rest, [group | groups])
 
   defp mnemonic_to_words(mnemonic) do
     words =
@@ -770,10 +777,6 @@ defmodule Mnemonist do
   end
 
   defp extract_entropy(checksummed_entropy) when is_bitstring(checksummed_entropy) do
-    # divider_index = floor(bit_size(checksummed_entropy) / 33) * 32
-    # <<entropy::size(divider_index), checksum::bitstring>> = checksummed_entropy
-    # ent = <<entropy::size(divider_index)>>
-
     ent =
       checksummed_entropy
       |> bit_size()
@@ -783,8 +786,11 @@ defmodule Mnemonist do
     bits = div(ent, 32)
 
     case checksummed_entropy do
-      <<entropy::bitstring-size(ent), checksum::bitstring-size(bits)>> -> {:ok, entropy, checksum}
-      _error -> {:error, :invalid_mnemonic}
+      <<entropy::bitstring-size(^ent), checksum::bitstring-size(^bits)>> ->
+        {:ok, entropy, checksum}
+
+      _error ->
+        {:error, :invalid_mnemonic}
     end
   end
 
@@ -793,7 +799,7 @@ defmodule Mnemonist do
   defp validate_checksum({:ok, entropy, checksum}) do
     bits = bit_size(checksum)
 
-    <<valid_checksum::bitstring-size(bits), _rest::bitstring>> = :crypto.hash(:sha256, entropy)
+    <<valid_checksum::bitstring-size(^bits), _rest::bitstring>> = :crypto.hash(:sha256, entropy)
 
     if valid_checksum == checksum do
       {:ok, entropy}
@@ -805,7 +811,8 @@ defmodule Mnemonist do
   defp normalize_nkfd(string), do: :unicode.characters_to_nfkd_binary(string)
 
   defp invalid_language(language) do
-    {:error, "Invalid mnemonic language #{inspect(language)}, must be one of: #{inspect(__supported_languages())}"}
+    {:error,
+     "Invalid mnemonic language #{inspect(language)}, must be one of: #{inspect(__supported_languages())}"}
   end
 
   defp invalid_strength(strength) do
@@ -821,7 +828,8 @@ defmodule Mnemonist do
   end
 
   defp invalid_entropy_language(entropy, language) do
-    {:error, "Invalid entropy value with #{bit_size(entropy)} bits and language #{inspect(language)}."}
+    {:error,
+     "Invalid entropy value with #{bit_size(entropy)} bits and language #{inspect(language)}."}
   end
 
   defp invalid_mnemonic_words(count) do
